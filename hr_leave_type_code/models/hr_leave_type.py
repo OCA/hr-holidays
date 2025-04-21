@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class HolidaysType(models.Model):
@@ -6,16 +6,15 @@ class HolidaysType(models.Model):
 
     code = fields.Char()
 
-    def name_get(self):
-        if self.requested_name_get():
-            return super().name_get()
-
-        return [
-            (record.id, f"{record.code} - {record.name}")
-            if record.code
-            else (record.id, f"{record.name}")
-            for record in self
-        ]
+    @api.depends("code")
+    def _compute_display_name(self):
+        res = super()._compute_display_name()
+        if self.requested_display_name():
+            return res
+        for record in self:
+            if record.code:
+                record.display_name = f"{record.code} - {record.display_name}"
+        return res
 
     _sql_constraints = [
         (
