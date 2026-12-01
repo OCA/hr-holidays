@@ -393,3 +393,19 @@ class TestResourceCalendar(TransactionCase):
             2 * 8,
             "for 4d including the CET -> CEST week end, Fri to Mon, you get 2d",
         )
+
+    def test_intervals_never_dated_on_weekend_with_utc_boundaries(self):
+        """A week queried with UTC day boundaries (e.g. the timesheet grid
+        unavailability) ends after midnight in a positive-offset tz: the
+        intervals must stay in the calendar's tz, so that none of them is
+        dated on a Saturday or Sunday."""
+        calendar = self.calendar_flex_without_weekend
+        calendar.tz = "Europe/Zurich"
+        # Mon 2026-11-23 00:00 UTC -> Sun 2026-11-29 23:59:59 UTC
+        start_dt = datetime(2026, 11, 23, 0, 0, 0, tzinfo=self.UTC)
+        end_dt = datetime(2026, 11, 29, 23, 59, 59, tzinfo=self.UTC)
+        result_per_resource_id = calendar._attendance_intervals_batch(start_dt, end_dt)
+        for intervals in result_per_resource_id.values():
+            for start, end, _meta in intervals:
+                self.assertLess(start.weekday(), 5, f"{start} -> {end}")
+                self.assertLess(end.weekday(), 5, f"{start} -> {end}")
