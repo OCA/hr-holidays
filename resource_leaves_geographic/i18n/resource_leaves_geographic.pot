@@ -37,3 +37,8 @@ msgstr ""
 #: model:ir.model.fields,help:resource_leaves_geographic.field_resource_calendar_leaves__state_ids
 msgid "States for which this leave is applicable"
 msgstr ""
+
+#. module: resource_leaves_geographic
+#: model:ir.model,name:resource_leaves_geographic.model_hr_leave
+msgid "Time Off"
+msgstr ""
