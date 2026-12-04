@@ -18,6 +18,11 @@ msgstr ""
 "X-Generator: Poedit 3.4.4\n"
 
 #. module: resource_leaves_geographic
+#: model:ir.model,name:resource_leaves_geographic.model_hr_employee
+msgid "Employee"
+msgstr ""
+
+#. module: resource_leaves_geographic
 #: model:ir.model,name:resource_leaves_geographic.model_resource_calendar_leaves
 msgid "Resource Time Off Detail"
 msgstr "Detalle de las ausencias del recurso"
@@ -36,3 +41,8 @@ msgstr "Estados"
 #: model:ir.model.fields,help:resource_leaves_geographic.field_resource_calendar_leaves__state_ids
 msgid "States for which this leave is applicable"
 msgstr "Estados para los que se aplica esta ausencia"
+
+#. module: resource_leaves_geographic
+#: model:ir.model,name:resource_leaves_geographic.model_hr_leave
+msgid "Time Off"
+msgstr ""
