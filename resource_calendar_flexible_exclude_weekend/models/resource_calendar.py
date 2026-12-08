@@ -110,7 +110,10 @@ class ResourceCalendar(models.Model):
                         minutes=skipping_end_dt.minute,
                         seconds=skipping_end_dt.second,
                     )
-                    skipping_end_dt = min(skipping_end_dt, end_dt)
+                    # end_dt may be expressed in another tz (e.g. UTC): keep
+                    # the clamped boundary in the resource's own tz, so the
+                    # intervals ending on it are not dated on the wrong day.
+                    skipping_end_dt = min(skipping_end_dt, end_dt).astimezone(tz)
                     # skipping_end_dt is not guaranteed to land on a clean
                     # day boundary once clamped to end_dt above (e.g. a
                     # leave record's own date_to a few seconds/minutes
