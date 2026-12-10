@@ -18,7 +18,9 @@ class ResourceCalendar(models.Model):
         employee_id = self.env.context.get("employee_id", False)
         if not employee_id:
             return intervals
-        employee = self.env["hr.employee.public"].browse(employee_id)
+        # sudo: employee users can't read hr.version, and hr.employee.public has
+        # no row yet for an employee being created. Only the address is read.
+        employee = self.env["hr.employee"].sudo().browse(employee_id)
         # We will use the address of the employee or the partner of the company; the
         # goal is to check only the public holidays for a specific country.
         partner = employee.address_id or employee.company_id.partner_id
