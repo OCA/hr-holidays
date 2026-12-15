@@ -6,78 +6,95 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_holidays_public
 #: model:ir.model,name:hr_holidays_public.model_hr_employee_base
+#, fuzzy
 msgid "Basic Employee"
-msgstr ""
+msgstr "Empregado básico"
 
 #. module: hr_holidays_public
 #: model:ir.model,name:hr_holidays_public.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: hr_holidays_public
 #: model:ir.ui.menu,name:hr_holidays_public.menu_create_next_year_public_holidays
+#, fuzzy
 msgid "Create Next Year Public Holidays"
-msgstr ""
+msgstr "Crear o próximo calendario de festivos"
 
 #. module: hr_holidays_public
 #: model:ir.model,name:hr_holidays_public.model_hr_employee
+#, fuzzy
 msgid "Employee"
-msgstr ""
+msgstr "Empregado"
 
 #. module: hr_holidays_public
 #: model:ir.model.fields,field_description:hr_holidays_public.field_hr_leave_type__exclude_public_holidays
+#, fuzzy
 msgid "Exclude Public Holidays"
-msgstr ""
+msgstr "Excluír festivos"
 
 #. module: hr_holidays_public
 #: model:ir.model.fields,help:hr_holidays_public.field_hr_leave_type__exclude_public_holidays
+#, fuzzy
 msgid "If enabled, public holidays are skipped in leave days calculation."
 msgstr ""
+"Se está activado, os festivos non se teñen en conta no cálculo dos días de "
+"ausencia."
 
 #. module: hr_holidays_public
 #: model:ir.model.fields,field_description:hr_holidays_public.field_hr_employee__is_public_holiday
 #: model:ir.model.fields,field_description:hr_holidays_public.field_hr_employee_base__is_public_holiday
 #: model:ir.model.fields,field_description:hr_holidays_public.field_hr_employee_public__is_public_holiday
+#, fuzzy
 msgid "Public Holiday Today"
-msgstr ""
+msgstr "Hoxe é festivo"
 
 #. module: hr_holidays_public
 #: model:ir.ui.menu,name:hr_holidays_public.menu_holidays_public_view
 #: model_terms:ir.ui.view,arch_db:hr_holidays_public.edit_holiday_status_form
+#, fuzzy
 msgid "Public Holidays"
-msgstr ""
+msgstr "Días festivos"
 
 #. module: hr_holidays_public
 #: model:ir.ui.menu,name:hr_holidays_public.menu_hr_public_holidays
+#, fuzzy
 msgid "Public Holidays (OCA)"
-msgstr ""
+msgstr "Festivos (OCA)"
 
 #. module: hr_holidays_public
 #: model:ir.model,name:hr_holidays_public.model_resource_calendar
+#, fuzzy
 msgid "Resource Working Time"
-msgstr ""
+msgstr "Tempo de traballo de recursos"
 
 #. module: hr_holidays_public
 #: model:ir.model,name:hr_holidays_public.model_hr_leave
+#, fuzzy
 msgid "Time Off"
-msgstr ""
+msgstr "Ausencias"
 
 #. module: hr_holidays_public
 #: model:ir.model,name:hr_holidays_public.model_hr_leave_type
+#, fuzzy
 msgid "Time Off Type"
-msgstr ""
+msgstr "Tipo de ausencia"
 
 #. module: hr_holidays_public
 #: model:ir.model,name:hr_holidays_public.model_res_users
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
