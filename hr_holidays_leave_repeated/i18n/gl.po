@@ -6,120 +6,149 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields.selection,name:hr_holidays_leave_repeated.selection__hr_leave__repeat_mode__date
+#, fuzzy
 msgid "End Date"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields.selection,name:hr_holidays_leave_repeated.selection__hr_leave__repeat_every__month
+#, fuzzy
 msgid "Every four weeks"
-msgstr ""
+msgstr "Cada catro semanas"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields.selection,name:hr_holidays_leave_repeated.selection__hr_leave__repeat_every__biweek
+#, fuzzy
 msgid "Every two weeks"
-msgstr ""
+msgstr "Cada dúas semanas"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields.selection,name:hr_holidays_leave_repeated.selection__hr_leave__repeat_every__week
+#, fuzzy
 msgid "Every week"
-msgstr ""
+msgstr "Cada semana"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields.selection,name:hr_holidays_leave_repeated.selection__hr_leave__repeat_every__workday
+#, fuzzy
 msgid "Every workday"
-msgstr ""
+msgstr "Cada día laborable"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields.selection,name:hr_holidays_leave_repeated.selection__hr_leave__repeat_mode__times
+#, fuzzy
 msgid "Number of Times"
-msgstr ""
+msgstr "Número de veces"
 
 #. module: hr_holidays_leave_repeated
 #. odoo-python
 #: code:addons/hr_holidays_leave_repeated/models/hr_leave.py:0
+#, fuzzy
 msgid "Please set a positive amount of repetitions."
-msgstr ""
+msgstr "Especifique unha cantidade positiva de repeticións."
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields,field_description:hr_holidays_leave_repeated.field_hr_leave__holiday_type_repeat
 #: model:ir.model.fields,field_description:hr_holidays_leave_repeated.field_hr_leave_type__repeat
+#, fuzzy
 msgid "Repeat"
-msgstr ""
+msgstr "Repetir"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields,field_description:hr_holidays_leave_repeated.field_hr_leave__repeat_limit
+#, fuzzy
 msgid "Repeat # times"
-msgstr ""
+msgstr "Repetir # veces"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields,field_description:hr_holidays_leave_repeated.field_hr_leave__repeat_end_date
+#, fuzzy
 msgid "Repeat End Date"
-msgstr ""
+msgstr "Data de fin de repetición"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields,field_description:hr_holidays_leave_repeated.field_hr_leave__repeat_every
+#, fuzzy
 msgid "Repeat Every"
-msgstr ""
+msgstr "Repetir cada"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model.fields,field_description:hr_holidays_leave_repeated.field_hr_leave__repeat_mode
+#, fuzzy
 msgid "Repeat Mode"
-msgstr ""
+msgstr "Modo de repetición"
 
 #. module: hr_holidays_leave_repeated
 #. odoo-python
 #: code:addons/hr_holidays_leave_repeated/models/hr_leave.py:0
+#, fuzzy
 msgid "The Repeat End Date cannot be before the leave."
-msgstr ""
+msgstr "A data de fin de repetición non pode ser anterior á ausencia."
 
 #. module: hr_holidays_leave_repeated
 #. odoo-python
 #: code:addons/hr_holidays_leave_repeated/models/hr_leave.py:0
+#, fuzzy
 msgid ""
 "The repetition is based on workdays: the duration of the leave request must "
 "not exceed 1 day."
 msgstr ""
+"A repetición está baseada en días laborables: a duración da solicitude de "
+"ausencia non debe superar 1 día."
 
 #. module: hr_holidays_leave_repeated
 #. odoo-python
 #: code:addons/hr_holidays_leave_repeated/models/hr_leave.py:0
+#, fuzzy
 msgid ""
 "The repetition is every four weeks: the duration of the leave request must "
 "not exceed 28 days."
 msgstr ""
+"A repetición é cada catro semanas: a duración da solicitude de ausencia non "
+"debe superar os 28 días."
 
 #. module: hr_holidays_leave_repeated
 #. odoo-python
 #: code:addons/hr_holidays_leave_repeated/models/hr_leave.py:0
+#, fuzzy
 msgid ""
 "The repetition is every two weeks: the duration of the leave request must "
 "not exceed 2 weeks."
 msgstr ""
+"A repetición é cada dúas semanas: a duración da solicitude de ausencia non "
+"debe superar as 2 semanas."
 
 #. module: hr_holidays_leave_repeated
 #. odoo-python
 #: code:addons/hr_holidays_leave_repeated/models/hr_leave.py:0
+#, fuzzy
 msgid ""
 "The repetition is every week: the duration of the leave request must not "
 "exceed 1 week."
 msgstr ""
+"A repetición é cada semana: a duración da solicitude de ausencia non debe "
+"superar 1 semana."
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model,name:hr_holidays_leave_repeated.model_hr_leave
+#, fuzzy
 msgid "Time Off"
-msgstr ""
+msgstr "Ausencias"
 
 #. module: hr_holidays_leave_repeated
 #: model:ir.model,name:hr_holidays_leave_repeated.model_hr_leave_type
+#, fuzzy
 msgid "Time Off Type"
-msgstr ""
+msgstr "Tipo de ausencia"
