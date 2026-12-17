@@ -1,7 +1,8 @@
 [project]
 name = "odoo-addons-oca-hr-holidays"
-version = "18.0.20261109.0"
+version = "18.0.20261217.0"
 dependencies = [
+    "odoo-addon-hr_holidays_accrual_by_tag==18.0.*",
     "odoo-addon-hr_holidays_allocation_domain==18.0.*",
     "odoo-addon-hr_holidays_calendar_planning==18.0.*",
     "odoo-addon-hr_holidays_leave_repeated==18.0.*",
