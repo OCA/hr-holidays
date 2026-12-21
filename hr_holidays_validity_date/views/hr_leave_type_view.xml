@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-
     <record id="hr_leave_type_view_form_inherit" model="ir.ui.view">
         <field name="name">hr.leave.type.form.inherit</field>
         <field name="model">hr.leave.type</field>
@@ -27,5 +26,4 @@
             </xpath>
         </field>
     </record>
-
 </odoo>

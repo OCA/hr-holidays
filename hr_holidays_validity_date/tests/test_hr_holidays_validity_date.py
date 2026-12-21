@@ -9,12 +9,11 @@ from odoo.tools import DEFAULT_SERVER_DATETIME_FORMAT
 
 
 class TestHrHolidaysValidityDate(common.TransactionCase):
-
     at_install = False
     post_install = True
 
     def setUp(self):
-        super(TestHrHolidaysValidityDate, self).setUp()
+        super().setUp()
         self.holidays_obj = self.env["hr.leave"]
         self.type01 = self.env["hr.leave.type"].create(
             {"name": "Leave Type", "requires_allocation": "no"}
