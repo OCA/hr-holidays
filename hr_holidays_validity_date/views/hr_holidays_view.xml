@@ -20,7 +20,7 @@
                 <div
                     class="alert alert-warning text-center mb-3"
                     role="alert"
-                    attrs="{'invisible': [('warning_validity', '=', False)]}"
+                    invisible="not warning_validity"
                     style="padding-bottom:0.1rem;"
                 >
                     <p>

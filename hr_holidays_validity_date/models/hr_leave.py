@@ -1,22 +1,11 @@
 # Copyright (c) 2015 ACSONE SA/NV (<http://acsone.eu>)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
-class HrLeaveType(models.Model):
-    _inherit = "hr.leave.type"
-
-    restrict_dates = fields.Boolean(
-        string="Restrict",
-        help="Check this if you want to forbid requesting "
-        "leaves outside this range, otherwise it will just "
-        "display a warning to the user.",
-    )
-
-
-class HolidaysRequest(models.Model):
+class HrLeave(models.Model):
     _inherit = "hr.leave"
 
     warning_validity = fields.Char(compute="_compute_warning_range")
@@ -51,8 +40,9 @@ class HolidaysRequest(models.Model):
             if vstart and vstop:
                 if dfrom and dto and (dfrom.date() < vstart or dto.date() > vstop):
                     raise ValidationError(
-                        _(
-                            "%(leave_type)s are only valid between %(start)s and %(end)s",
+                        self.env._(
+                            "%(leave_type)s are only valid between %(start)s "
+                            "and %(end)s",
                             leave_type=leave.holiday_status_id.display_name,
                             start=vstart,
                             end=vstop,
@@ -61,7 +51,7 @@ class HolidaysRequest(models.Model):
             elif vstart:
                 if dfrom and (dfrom.date() < vstart):
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "%(leave_type)s are only valid starting from %(date)s",
                             leave_type=leave.holiday_status_id.display_name,
                             date=vstart,
@@ -70,16 +60,16 @@ class HolidaysRequest(models.Model):
             elif vstop:
                 if dto and (dto.date() > vstop):
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "%(leave_type)s are only valid until %(date)s",
                             leave_type=leave.holiday_status_id.display_name,
                             date=vstop,
                         )
                     )
 
-    def action_validate(self):
+    def _action_validate(self, check_state=True):
         # Prevent to validate a leave request if it is not in the validity range
         for holiday in self:
             if holiday.warning_validity:
                 raise ValidationError(holiday.warning_validity)
-        return super().action_validate()
+        return super()._action_validate(check_state=check_state)

@@ -1,73 +1,56 @@
 # Copyright (c) 2015 ACSONE SA/NV (<http://acsone.eu>)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from datetime import datetime, timedelta
+from datetime import date
 
 from odoo.exceptions import ValidationError
 from odoo.tests import common
-from odoo.tools import DEFAULT_SERVER_DATETIME_FORMAT
 
 
 class TestHrHolidaysValidityDate(common.TransactionCase):
-    at_install = False
-    post_install = True
-
-    def setUp(self):
-        super().setUp()
-        self.holidays_obj = self.env["hr.leave"]
-        self.type01 = self.env["hr.leave.type"].create(
-            {"name": "Leave Type", "requires_allocation": "no"}
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
+        cls.holidays_obj = cls.env["hr.leave"]
+        cls.type01 = cls.env["hr.leave.type"].create(
+            {"name": "Leave Type", "requires_allocation": False}
         )
-        self.employee01 = self.env["hr.employee"].create({"name": "Employee"})
+        cls.employee01 = cls.env["hr.employee"].create({"name": "Employee"})
+
+    def _leave_vals(self, date_from, date_to):
+        return {
+            "employee_id": self.employee01.id,
+            "name": "test",
+            "holiday_status_id": self.type01.id,
+            "request_date_from": date_from,
+            "request_date_to": date_to,
+        }
 
     def test_holidays_without_validity(self):
-        today = datetime.now().strftime(DEFAULT_SERVER_DATETIME_FORMAT)
-        tomorrow = (datetime.now() + timedelta(days=1)).strftime(
-            DEFAULT_SERVER_DATETIME_FORMAT
+        leave = self.holidays_obj.create(
+            self._leave_vals(date(2025, 1, 6), date(2025, 1, 7))
         )
-        leave_vals = {
-            "employee_id": self.employee01.id,
-            "name": "test",
-            "holiday_status_id": self.type01.id,
-            "date_from": today,
-            "date_to": tomorrow,
-            "number_of_days": 1,
-        }
-        self.holidays_obj.create(leave_vals)
+        self.assertFalse(leave.warning_validity)
 
     def test_holidays_validity(self):
-        now = datetime.now()
-        yesterday = (now - timedelta(days=1)).strftime(DEFAULT_SERVER_DATETIME_FORMAT)
-        today = now.strftime(DEFAULT_SERVER_DATETIME_FORMAT)
-        tomorrow = (now + timedelta(days=1)).strftime(DEFAULT_SERVER_DATETIME_FORMAT)
-        day_after_tomorrow = (now + timedelta(days=2)).strftime(
-            DEFAULT_SERVER_DATETIME_FORMAT
+        self.type01.write(
+            {
+                "use_validity_dates": True,
+                "restrict_dates": True,
+                "date_start": date(2025, 1, 6),
+                "date_end": date(2025, 1, 7),
+            }
         )
-
-        self.type01.use_validity_dates = True
-        self.type01.date_start = yesterday
-        self.type01.date_end = today
-
-        leave_vals = {
-            "employee_id": self.employee01.id,
-            "holiday_status_id": self.type01.id,
-            "name": "test",
-            "date_from": today,
-            "date_to": tomorrow,
-            "number_of_days": 2,
-        }
         with self.assertRaises(ValidationError):
-            new_time_off_request = self.holidays_obj.create(leave_vals)
-            new_time_off_request.action_validate()
+            self.holidays_obj.create(
+                self._leave_vals(date(2025, 1, 7), date(2025, 1, 8))
+            )
 
         self.type01.restrict_dates = False
-        leave_vals = {
-            "employee_id": self.employee01.id,
-            "holiday_status_id": self.type01.id,
-            "name": "test",
-            "date_from": day_after_tomorrow,
-            "date_to": day_after_tomorrow,
-            "number_of_days": 1,
-        }
-        holidays = self.holidays_obj.create(leave_vals)
-        self.assertTrue(holidays.warning_validity)
+        leave = self.holidays_obj.create(
+            self._leave_vals(date(2025, 1, 9), date(2025, 1, 9))
+        )
+        self.assertTrue(leave.warning_validity)
+        with self.assertRaises(ValidationError):
+            leave._action_validate()

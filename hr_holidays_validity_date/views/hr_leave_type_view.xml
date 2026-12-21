@@ -9,19 +9,12 @@
             <xpath expr="//group[@name='visual']" position="before">
                 <group
                     name="validity_date"
+                    string="Validity Dates"
                     groups="base.group_no_one"
-                    style="width:50%"
                 >
-                    <h2>Validity Dates</h2>
                     <field name="use_validity_dates" />
-                    <field
-                        name="date_start"
-                        attrs="{'invisible': [('use_validity_dates', '=', False)]}"
-                    />
-                    <field
-                        name="date_end"
-                        attrs="{'invisible': [('use_validity_dates', '=', False)]}"
-                    />
+                    <field name="date_start" invisible="not use_validity_dates" />
+                    <field name="date_end" invisible="not use_validity_dates" />
                 </group>
             </xpath>
         </field>
