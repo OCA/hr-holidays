@@ -38,7 +38,9 @@ class HrEmployee(models.Model):
         res += list(
             map(
                 lambda bh: {
-                    "id": -bh.id,
+                    # Core keys its resource.calendar.leaves as -id in the same
+                    # list; the side panel uses the id as the t-foreach key.
+                    "id": f"public_holiday_line_{bh.id}",
                     "colorIndex": 0,
                     "end": (datetime.combine(bh.date, datetime.max.time())).isoformat(),
                     "endType": "datetime",

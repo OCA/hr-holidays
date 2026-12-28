@@ -175,3 +175,31 @@ class TestHolidaysPublic(TestCalendarPublicHoliday):
         self.assertEqual(user.im_status, "leave_offline")
         user.partner_id.invalidate_recordset()
         self.assertEqual(user.partner_id.im_status, "leave_offline")
+
+    def test_public_holidays_data_keys_do_not_clash_with_core(self):
+        # Core lists the company's public holidays (resource.calendar.leaves
+        # with no resource) as -id; the lines appended here must not reuse
+        # that key space, or the Time Off side panel raises
+        # "Got duplicate key in t-foreach".
+        self.env["resource.calendar.leaves"].create(
+            {
+                "name": "Company holiday",
+                "company_id": self.env.company.id,
+                "date_from": "2019-07-29 00:00:00",
+                "date_to": "2019-07-29 23:59:59",
+            }
+        )
+        holiday = self.holiday_model.create(
+            {
+                "year": 2019,
+                "country_id": False,
+                "line_ids": [(0, 0, {"name": "holiday x", "date": "2019-07-30"})],
+            }
+        )
+        data = self.employee_model.with_context(
+            employee_id=self.employee.id
+        ).get_public_holidays_data("2019-07-01 00:00:00", "2019-07-31 23:59:59")
+        keys = [entry["id"] for entry in data]
+        self.assertEqual(len(keys), 2)
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertNotIn(-holiday.line_ids.id, keys)
