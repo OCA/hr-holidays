@@ -13,7 +13,7 @@ class HrLeave(models.Model):
         string="Restrict dates", related="holiday_status_id.restrict_dates"
     )
 
-    @api.depends("holiday_status_id", "date_from", "date_to")
+    @api.depends("holiday_status_id", "request_date_from", "request_date_to")
     def _compute_warning_range(self):
         for record in self:
             try:
@@ -25,7 +25,7 @@ class HrLeave(models.Model):
             else:
                 record.warning_validity = False
 
-    @api.constrains("holiday_status_id", "date_to", "date_from")
+    @api.constrains("holiday_status_id", "request_date_from", "request_date_to")
     def _check_leave_type_validity(self):
         if not self.env.context.get("compute_warning_range", False):
             self = self.filtered("restrict_dates")
@@ -35,10 +35,11 @@ class HrLeave(models.Model):
         for leave in self:
             vstart = leave.holiday_status_id.date_start
             vstop = leave.holiday_status_id.date_end
-            dfrom = leave.date_from
-            dto = leave.date_to
+            # Compare the dates requested by the employee, not the UTC datetimes
+            dfrom = leave.request_date_from
+            dto = leave.request_date_to
             if vstart and vstop:
-                if dfrom and dto and (dfrom.date() < vstart or dto.date() > vstop):
+                if dfrom and dto and (dfrom < vstart or dto > vstop):
                     raise ValidationError(
                         self.env._(
                             "%(leave_type)s are only valid between %(start)s "
@@ -49,7 +50,7 @@ class HrLeave(models.Model):
                         )
                     )
             elif vstart:
-                if dfrom and (dfrom.date() < vstart):
+                if dfrom and (dfrom < vstart):
                     raise ValidationError(
                         self.env._(
                             "%(leave_type)s are only valid starting from %(date)s",
@@ -58,7 +59,7 @@ class HrLeave(models.Model):
                         )
                     )
             elif vstop:
-                if dto and (dto.date() > vstop):
+                if dto and (dto > vstop):
                     raise ValidationError(
                         self.env._(
                             "%(leave_type)s are only valid until %(date)s",

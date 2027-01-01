@@ -54,3 +54,21 @@ class TestHrHolidaysValidityDate(common.TransactionCase):
         self.assertTrue(leave.warning_validity)
         with self.assertRaises(ValidationError):
             leave._action_validate()
+
+    def test_holidays_validity_employee_timezone(self):
+        """The range is checked on the requested dates, not on UTC."""
+        self.employee01.resource_calendar_id.tz = "Pacific/Auckland"
+        self.employee01.tz = "Pacific/Auckland"
+        self.type01.write(
+            {
+                "use_validity_dates": True,
+                "restrict_dates": True,
+                "date_start": date(2025, 1, 6),
+                "date_end": date(2025, 1, 7),
+            }
+        )
+        leave = self.holidays_obj.create(
+            self._leave_vals(date(2025, 1, 6), date(2025, 1, 6))
+        )
+        self.assertLess(leave.date_from.date(), date(2025, 1, 6))
+        self.assertFalse(leave.warning_validity)
