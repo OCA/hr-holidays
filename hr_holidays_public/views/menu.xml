@@ -15,10 +15,10 @@
         action="calendar_public_holiday.open_calendar_public_holiday_view"
     />
     <menuitem
-        id="menu_create_next_year_public_holidays"
+        id="menu_public_holiday_template"
         parent="menu_hr_public_holidays"
         groups="hr_holidays.group_hr_holidays_manager"
-        action="calendar_public_holiday.action_create_next_year_public_holidays"
-        sequence="30"
+        action="calendar_public_holiday.open_calendar_public_holiday_template_view"
+        sequence="20"
     />
 </odoo>

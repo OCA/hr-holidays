@@ -3,6 +3,8 @@
 # Copyright 2025 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from datetime import date
+
 from freezegun import freeze_time
 
 from odoo.tests import new_test_user
@@ -175,3 +177,23 @@ class TestHolidaysPublic(TestCalendarPublicHoliday):
         partner = user.partner_id
         partner.invalidate_recordset()
         self.assertEqual(partner.im_status, "leave_offline")
+
+    def test_hr_manager_generate_from_template(self):
+        user = new_test_user(
+            self.env,
+            login="test-hr-manager",
+            groups="hr_holidays.group_hr_holidays_manager",
+        )
+        template = (
+            self.env["calendar.public.holiday.template"]
+            .with_user(user)
+            .create(
+                {
+                    "name": "Country 1",
+                    "country_id": self.country_1.id,
+                    "line_ids": [(0, 0, {"name": "New Year", "date": "2000-01-01"})],
+                }
+            )
+        )
+        public_holiday = template.create_public_holidays(2030)
+        self.assertEqual(public_holiday.line_ids.date, date(2030, 1, 1))
